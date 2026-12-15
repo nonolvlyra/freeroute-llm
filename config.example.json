@@ -1,0 +1,51 @@
+{
+    "providers": [
+        {
+            "preset": "groq",
+            "priority": 10
+        },
+        {
+            "preset": "nvidia",
+            "priority": 20
+        },
+        {
+            "preset": "mistral",
+            "priority": 30
+        },
+        {
+            "preset": "gemini",
+            "priority": 40
+        },
+        {
+            "daily_request_limit": 50,
+            "preset": "openrouter",
+            "priority": 50
+        },
+        {
+            "daily_request_limit": 20,
+            "daily_token_limit": 200000,
+            "preset": "sambanova",
+            "priority": 60
+        },
+        {
+            "api_key_env": "MY_PROVIDER_API_KEY",
+            "base_url": "https://example.com/v1",
+            "cooldown_seconds": 120,
+            "daily_request_limit": 1000,
+            "models": [
+                "some-model"
+            ],
+            "name": "my-custom-provider",
+            "priority": 70,
+            "tags": [
+                "fast"
+            ]
+        }
+    ],
+    "server": {
+        "api_key_env": "FREEROUTE_API_KEY",
+        "host": "127.0.0.1",
+        "port": 8787
+    },
+    "strategy": "priority"
+}
