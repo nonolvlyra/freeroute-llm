@@ -50,12 +50,17 @@ PRESETS: dict[str, ProviderPreset] = {
         api_key_env="MISTRAL_API_KEY",
         default_models=("mistral-small-latest",),
         tags=("smart", "code"),
-        free_tier="Free mode / Experiment plan with included monthly usage",
-        card_required=False,
+        free_tier="No free API tier: API use requires pay-as-you-go with a card "
+        "and at least $10 of prepaid credits (verified in a new Free-plan account)",
+        card_required=True,
         rate_limit="unknown (shown per-organization in the console Limits page)",
         last_verified="2026-12-16",
-        notes="Phone verification may be required. Free-plan requests may be used to "
-        "improve models unless you opt out in Admin Console > Privacy.",
+        notes="The Free plan's included credits apply to Mistral's web product, "
+        "not the API: a new account's key lists models but chat returns "
+        "402 billing_no_api_budget_configured until billing is enabled. "
+        "Included for completeness but excluded from the default config. "
+        "Requests may be used to improve models unless you opt out in "
+        "Admin Console > Privacy.",
     ),
     "groq": ProviderPreset(
         name="groq",
