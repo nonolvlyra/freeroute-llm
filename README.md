@@ -27,7 +27,7 @@ so exhausted free tiers are skipped instead of erroring.
 git clone https://github.com/nonolvlyra/freeroute-llm.git && cd freeroute-llm
 
 # 1. Get a free key from any provider below and export it
-export GROQ_API_KEY="..."        # and/or NVIDIA_API_KEY, MISTRAL_API_KEY, ...
+export GROQ_API_KEY="..."        # and/or NVIDIA_API_KEY, GEMINI_API_KEY, ...
 
 # 2. Run (no install step)
 python -m freeroute
@@ -67,7 +67,7 @@ that's the most useful contribution you can make.
 | Provider | Free tier | Card required | Rate limit (free) | Key env var |
 |---|---|---|---|---|
 | NVIDIA NIM | Developer program, hosted endpoints | No (SMS may be required) | ~40 req/min most models | `NVIDIA_API_KEY` |
-| Mistral | Free mode / Experiment, monthly usage included | No (phone verify) | Per-org, see console | `MISTRAL_API_KEY` |
+| Mistral | No free API tier — pay-as-you-go, min $10 prepaid credits | **Yes** — excluded by default | Per-org, see console | `MISTRAL_API_KEY` |
 | Groq | Free tier, per-model limits | No | Per-model, see console | `GROQ_API_KEY` |
 | Google Gemini | AI Studio free tier | No | Varies by model | `GEMINI_API_KEY` |
 | OpenRouter | `:free` models | No | 20/min, 50/day before $10 credit | `OPENROUTER_API_KEY` |
@@ -83,7 +83,7 @@ config (see the example).
 ```
 your app ──▶ FreeRoute ──▶ Groq        (priority 10, quota left? ──▶ call)
                 │    └────▶ NVIDIA      (429? cool down, try next)
-                │    └────▶ Mistral     (quota exhausted? skipped)
+                │    └────▶ Gemini      (quota exhausted? skipped)
                 └─ /stats shows usage + cooldowns per provider
 ```
 
@@ -105,8 +105,8 @@ FreeRoute calls each provider with *your* key, at *your* rate, through
 their official API. It doesn't pool other people's keys, rotate accounts,
 or evade limits — when a quota is exhausted it stops using that provider
 for the day. Some free tiers restrict use to prototyping/evaluation
-(e.g. NVIDIA's trial terms) or may train on inputs unless you opt out
-(e.g. Mistral free mode): read each provider's terms and don't send
+(e.g. NVIDIA's trial terms) or may train on inputs unless you opt out:
+read each provider's terms and don't send
 secrets to free tiers.
 
 **How is this different from LiteLLM?**

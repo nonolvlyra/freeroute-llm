@@ -9,10 +9,6 @@
             "priority": 20
         },
         {
-            "preset": "mistral",
-            "priority": 30
-        },
-        {
             "preset": "gemini",
             "priority": 40
         },
